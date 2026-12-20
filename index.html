@@ -78,7 +78,7 @@ footer{text-align:center;padding:20px;color:#9aabc0}
 
 <script type="module">
 import * as THREE from
-'https://cdn.unpkg.com/three@0.170.0/build/three.module.js';
+'https://unpkg.com/three@0.170.0/build/three.module.js';
 
 const viewer=document.getElementById('viewer');
 const scene=new THREE.Scene();
@@ -87,6 +87,7 @@ scene.background=new THREE.Color(0xe6edf5);
 const camera=new THREE.PerspectiveCamera(
 45,viewer.clientWidth/viewer.clientHeight,0.1,1000);
 camera.position.set(8,7,10);
+camera.lookat(0,0,0);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(viewer.clientWidth,viewer.clientHeight);
