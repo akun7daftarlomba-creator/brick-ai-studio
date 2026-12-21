@@ -1,177 +1,715 @@
-HTML
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brick AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRICK AI STUDIO 3.0</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial;padding:16px}
-header{padding:15px 0}
-h1{color:#ffc928;margin:0;font-size:25px}
-p{color:#bdc9da;font-size:14px}
-.panel{background:#1c2a40;padding:15px;border-radius:14px;margin:15px 0}
-h2{font-size:17px}
-#stage{height:330px;background:#e8edf5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:700px;touch-action:none}
-#model{position:relative;width:180px;height:200px;transform-style:preserve-3d;transform:rotateX(-15deg) rotateY(-30deg)}
-.block{position:absolute;transform-style:preserve-3d}
-.face{position:absolute;display:flex;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.13);background:var(--c)}
-.front{transform:translateZ(var(--half));}
-.back{transform:rotateY(180deg) translateZ(var(--half))}
-.right{transform:rotateY(90deg) translateZ(var(--half))}
-.left{transform:rotateY(-90deg) translateZ(var(--half))}
-.top{transform:rotateX(90deg) translateZ(var(--half))}
-.bottom{transform:rotateX(-90deg) translateZ(var(--half))}
-.stud{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--c);border:3px solid rgba(0,0,0,.16);box-shadow:inset -3px -4px 5px #0003, inset 2px 2px 4px #fff5;transform:translate(-50%,-50%) translateZ(1px)}
-button,input,select{width:100%;padding:13px;margin:6px 0;border:0;border-radius:9px;font-size:15px}
-button{background:#ffc928;color:#17243a;font-weight:bold}
-.secondary{background:#34445d;color:white}
-input,select{background:#101827;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 12px 0;
+}
+
+h1 {
+  color: #ffc928;
+  font-size: 25px;
+  margin: 0;
+}
+
+p {
+  color: #bdc9da;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panel {
+  background: #1c2a40;
+  padding: 15px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+#stage {
+  height: 350px;
+  background: #e8edf5;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
+  touch-action: none;
+}
+
+#model {
+  position: relative;
+  width: 200px;
+  height: 230px;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(-30deg);
+}
+
+.block {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  background: var(--c);
+  border: 1px solid rgba(0,0,0,.17);
+  backface-visibility: visible;
+}
+
+.front {
+  transform:
+    translate(-50%,-50%)
+    translateZ(var(--depth));
+}
+
+.back {
+  transform:
+    translate(-50%,-50%)
+    rotateY(180deg)
+    translateZ(var(--depth));
+}
+
+.right {
+  transform:
+    translate(-50%,-50%)
+    rotateY(90deg)
+    translateZ(var(--width));
+}
+
+.left {
+  transform:
+    translate(-50%,-50%)
+    rotateY(-90deg)
+    translateZ(var(--width));
+}
+
+.top {
+  transform:
+    translate(-50%,-50%)
+    rotateX(90deg)
+    translateZ(var(--height));
+  overflow: visible;
+}
+
+.bottom {
+  transform:
+    translate(-50%,-50%)
+    rotateX(-90deg)
+    translateZ(var(--height));
+}
+
+/* LEGO STUD */
+
+.stud {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1px solid rgba(0,0,0,.24);
+  box-shadow:
+    inset -3px -3px 4px rgba(0,0,0,.25),
+    inset 2px 2px 4px rgba(255,255,255,.5),
+    0 1px 1px rgba(0,0,0,.2);
+  transform: translate(-50%,-50%) translateZ(2px);
+}
+
+.stud::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 5px;
+  height: 5px;
+  background: var(--c);
+  border-left: 1px solid rgba(0,0,0,.15);
+  border-right: 1px solid rgba(0,0,0,.15);
+  z-index: -1;
+}
+
+/* BUTTONS */
+
+button, input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  background: #ffc928;
+  color: #17243a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.secondary {
+  background: #34445d;
+  color: white;
+}
+
+input, select {
+  background: #101827;
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.info-box {
+  background: #101827;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+@media(max-width:400px) {
+  body {
+    padding: 10px;
+  }
+
+  #stage {
+    height: 310px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🧱 BRICK AI STUDIO</h1>
-<p>LEGO Design & 3D Building Studio</p>
+  <h1>🧱 BRICK AI STUDIO</h1>
+  <p>LEGO DESIGN & 3D BUILDING STUDIO 3.0</p>
 </header>
 
+<!-- 3D DESIGNER -->
+
 <div class="panel">
+
 <h2>🎨 LEGO 3D DESIGNER</h2>
+
 <div id="stage">
-<div id="model"></div>
-</div>
-<p>Geser layar untuk memutar model. Gunakan tombol zoom.</p>
-<div class="grid">
-<button class="secondary" onclick="turn(-25)">↶ Putar kiri</button>
-<button class="secondary" onclick="turn(25)">Putar kanan ↷</button>
-<button class="secondary" onclick="zoom(1.15)">＋ Zoom</button>
-<button class="secondary" onclick="zoom(.87)">－ Zoom</button>
-</div>
-<button class="secondary" onclick="resetView()">Reset tampilan</button>
+  <div id="model"></div>
 </div>
 
+<p>
+Geser layar untuk memutar model LEGO.
+Gunakan tombol untuk mengatur tampilan.
+</p>
+
+<div class="grid">
+  <button class="secondary" onclick="turn(-25)">
+    ↶ Putar kiri
+  </button>
+
+  <button class="secondary" onclick="turn(25)">
+    Putar kanan ↷
+  </button>
+
+  <button class="secondary" onclick="zoom(1.15)">
+    ＋ Zoom
+  </button>
+
+  <button class="secondary" onclick="zoom(.87)">
+    － Zoom
+  </button>
+</div>
+
+<button class="secondary" onclick="resetView()">
+  Reset tampilan
+</button>
+
+</div>
+
+<!-- AI DESIGNER -->
+
 <div class="panel">
+
 <h2>🤖 AI LEGO DESIGNER</h2>
-<input id="prompt" placeholder="Contoh: Buat robot LEGO merah">
+
+<input
+  id="prompt"
+  placeholder="Contoh: Buat robot LEGO merah"
+>
+
 <div class="grid">
-<button onclick="build('robot')">Robot</button>
-<button onclick="build('car')">Mobil</button>
-<button onclick="build('house')">Rumah</button>
-<button onclick="build('tower')">Menara</button>
-</div>
-<button onclick="generate()">BUAT DESAIN LEGO</button>
-<p id="status">Mesin desain siap.</p>
+
+<button onclick="build('robot')">
+  🤖 Robot
+</button>
+
+<button onclick="build('car')">
+  🚗 Mobil
+</button>
+
+<button onclick="build('house')">
+  🏠 Rumah
+</button>
+
+<button onclick="build('tower')">
+  🗼 Menara
+</button>
+
 </div>
 
+<button onclick="generate()">
+  ✨ BUAT DESAIN LEGO
+</button>
+
+<p id="status">
+Mesin desain siap.
+</p>
+
+</div>
+
+<!-- INFORMATION -->
+
 <div class="panel">
+
 <h2>📐 BUILD INFORMATION</h2>
-<p id="info">Belum ada desain.</p>
-<p>Brick AI Studio 2.0 — CSS 3D Engine</p>
+
+<div class="info-box">
+  <p id="info">Belum ada desain.</p>
+  <p id="brickCount">Jumlah brick: 0</p>
+  <p>Engine: CSS 3D LEGO Engine 3.0</p>
+</div>
+
 </div>
 
 <script>
-const model=document.getElementById('model');
-let rx=-15,ry=-30,scale=1;
-let sx=0,sy=0,drag=false;
 
-function render(){
-model.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(${scale})`;
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+const model = document.getElementById("model");
+const stage = document.getElementById("stage");
+
+let rx = -20;
+let ry = -30;
+let scale = 1;
+
+let sx = 0;
+let sy = 0;
+let drag = false;
+
+let totalBricks = 0;
+
+
+/* =========================
+   CAMERA
+========================= */
+
+function render() {
+  model.style.transform =
+    `rotateX(${rx}deg)
+     rotateY(${ry}deg)
+     scale(${scale})`;
 }
-function turn(n){ry+=n;render()}
-function zoom(n){scale=Math.max(.5,Math.min(2.5,scale*n));render()}
-function resetView(){rx=-15;ry=-30;scale=1;render()}
 
-function brick(x,y,z,color,w=70,h=45,d=65){
-let b=document.createElement('div');
-b.className='block';
-b.style.width=w+'px';
-b.style.height=h+'px';
-b.style.left=`calc(50% + ${x}px)`;
-b.style.top=`calc(50% + ${y}px)`;
-b.style.marginLeft=-w/2+'px';
-b.style.marginTop=-h/2+'px';
-b.style.setProperty('--c',color);
-b.style.setProperty('--half',d/2+'px');
+function turn(n) {
+  ry += n;
+  render();
+}
 
-let faces=[
-['front',w,h],['back',w,h],['right',d,h],
-['left',d,h],['top',w,d],['bottom',w,d]
-];
-faces.forEach(([name,a,c])=>{
-let f=document.createElement('div');
-f.className='face '+name;
-f.style.width=a+'px';
-f.style.height=c+'px';
-b.appendChild(f);
+function zoom(n) {
+  scale = Math.max(
+    .5,
+    Math.min(2.5, scale * n)
+  );
+
+  render();
+}
+
+function resetView() {
+  rx = -20;
+  ry = -30;
+  scale = 1;
+  render();
+}
+
+
+/* =========================
+   LEGO BRICK ENGINE
+========================= */
+
+function brick(
+  x,
+  y,
+  z,
+  color,
+  w = 70,
+  h = 45,
+  d = 65
+) {
+
+  const b = document.createElement("div");
+
+  b.className = "block";
+
+  b.style.width = w + "px";
+  b.style.height = h + "px";
+
+  b.style.left = `calc(50% + ${x}px)`;
+  b.style.top = `calc(50% + ${y}px)`;
+
+  b.style.marginLeft = (-w / 2) + "px";
+  b.style.marginTop = (-h / 2) + "px";
+
+  b.style.transform = `translateZ(${z}px)`;
+
+  b.style.setProperty("--c", color);
+  b.style.setProperty("--width", (w / 2) + "px");
+  b.style.setProperty("--height", (h / 2) + "px");
+  b.style.setProperty("--depth", (d / 2) + "px");
+
+  const faces = [
+    ["front", w, h],
+    ["back", w, h],
+    ["right", d, h],
+    ["left", d, h],
+    ["top", w, d],
+    ["bottom", w, d]
+  ];
+
+  let topFace = null;
+
+  faces.forEach(([name, width, height]) => {
+
+    const f = document.createElement("div");
+
+    f.className = "face " + name;
+
+    f.style.width = width + "px";
+    f.style.height = height + "px";
+
+    if (name === "top") {
+      topFace = f;
+    }
+
+    b.appendChild(f);
+
+  });
+
+
+  /* STUD GRID */
+
+  const spacing = 27;
+
+  const cols = Math.max(
+    1,
+    Math.floor((w - 10) / spacing)
+  );
+
+  const rows = Math.max(
+    1,
+    Math.floor((d - 10) / spacing)
+  );
+
+  const startX = (w - (cols - 1) * spacing) / 2;
+  const startY = (d - (rows - 1) * spacing) / 2;
+
+  for (let row = 0; row < rows; row++) {
+
+    for (let col = 0; col < cols; col++) {
+
+      const stud = document.createElement("div");
+
+      stud.className = "stud";
+
+      stud.style.left =
+        (startX + col * spacing) + "px";
+
+      stud.style.top =
+        (startY + row * spacing) + "px";
+
+      topFace.appendChild(stud);
+
+    }
+
+  }
+
+  model.appendChild(b);
+
+  totalBricks++;
+
+}
+
+
+/* =========================
+   DESIGN BUILDER
+========================= */
+
+function build(type) {
+
+  model.innerHTML = "";
+
+  totalBricks = 0;
+
+  const blue = "#2878d0";
+  const red = "#e63939";
+  const yellow = "#ffc928";
+  const black = "#303746";
+  const white = "#ffffff";
+  const green = "#24a66a";
+
+
+  /* ROBOT */
+
+  if (type === "robot") {
+
+    // Kaki
+    brick(-28, 105, 0, black, 35, 65, 40);
+    brick(28, 105, 0, black, 35, 65, 40);
+
+    // Badan
+    brick(0, 35, 0, blue, 100, 75, 75);
+
+    // Dada
+    brick(0, 35, 39, yellow, 48, 35, 12);
+
+    // Tangan
+    brick(-68, 35, 0, red, 35, 75, 40);
+    brick(68, 35, 0, red, 35, 75, 40);
+
+    // Kepala
+    brick(0, -50, 0, yellow, 80, 65, 75);
+
+    // Atas kepala
+    brick(0, -115, 0, red, 45, 22, 45);
+
+    // Mata
+    brick(-20, -55, 39, black, 12, 12, 8);
+    brick(20, -55, 39, black, 12, 12, 8);
+
+  }
+
+
+  /* CAR */
+
+  else if (type === "car") {
+
+    // Sasis
+    brick(0, 45, 0, black, 150, 35, 90);
+
+    // Badan
+    brick(0, 5, 0, red, 150, 40, 90);
+
+    // Kabin
+    brick(0, -35, 0, blue, 85, 45, 75);
+
+    // Atap
+    brick(0, -65, 0, yellow, 75, 18, 70);
+
+    // Roda
+    brick(-55, 65, 42, black, 28, 32, 18);
+    brick(55, 65, 42, black, 28, 32, 18);
+    brick(-55, 65, -42, black, 28, 32, 18);
+    brick(55, 65, -42, black, 28, 32, 18);
+
+  }
+
+
+  /* HOUSE */
+
+  else if (type === "house") {
+
+    // Dinding
+    brick(0, 45, 0, yellow, 140, 55, 110);
+    brick(0, -10, 0, yellow, 140, 55, 110);
+
+    // Atap
+    brick(0, -65, 0, red, 150, 30, 120);
+    brick(0, -95, 0, red, 120, 30, 100);
+    brick(0, -125, 0, red, 80, 30, 75);
+
+    // Pintu
+    brick(0, 60, 57, black, 32, 55, 12);
+
+    // Jendela
+    brick(-45, 5, 57, blue, 25, 25, 12);
+    brick(45, 5, 57, blue, 25, 25, 12);
+
+  }
+
+
+  /* TOWER */
+
+  else if (type === "tower") {
+
+    const colors = [
+      red,
+      yellow,
+      blue,
+      green,
+      red,
+      yellow,
+      blue
+    ];
+
+    for (let i = 0; i < colors.length; i++) {
+
+      brick(
+        0,
+        115 - i * 38,
+        0,
+        colors[i],
+        95,
+        42,
+        90
+      );
+
+    }
+
+    // Puncak
+    brick(0, -165, 0, yellow, 55, 30, 55);
+
+  }
+
+
+  /* RESET AND INFORMATION */
+
+  resetView();
+
+  document.getElementById("status").textContent =
+    "Desain LEGO berhasil dibuat!";
+
+  document.getElementById("info").textContent =
+    "Model: " + type.toUpperCase();
+
+  document.getElementById("brickCount").textContent =
+    "Jumlah brick: " + totalBricks;
+
+}
+
+
+/* =========================
+   TEXT GENERATOR
+========================= */
+
+function generate() {
+
+  const p = document
+    .getElementById("prompt")
+    .value
+    .toLowerCase();
+
+  if (
+    p.includes("robot")
+  ) {
+    build("robot");
+  }
+
+  else if (
+    p.includes("mobil") ||
+    p.includes("car")
+  ) {
+    build("car");
+  }
+
+  else if (
+    p.includes("rumah") ||
+    p.includes("house")
+  ) {
+    build("house");
+  }
+
+  else if (
+    p.includes("menara") ||
+    p.includes("tower")
+  ) {
+    build("tower");
+  }
+
+  else {
+
+    document.getElementById("status").textContent =
+      "Ketik robot, mobil, rumah, atau menara.";
+
+  }
+
+}
+
+
+/* =========================
+   TOUCH AND MOUSE CONTROL
+========================= */
+
+stage.addEventListener("pointerdown", e => {
+
+  drag = true;
+
+  sx = e.clientX;
+  sy = e.clientY;
+
+  stage.setPointerCapture(e.pointerId);
+
 });
-for(let i=0;i<Math.max(1,Math.floor(w/28));i++){
-let stud=document.createElement('div');
-stud.className='stud';
-stud.style.left=(w*(i+1)/(Math.floor(w/28)+1))+'px';
-stud.style.top='50%';
-b.appendChild(stud);
-}
-model.appendChild(b);
-}
 
-function build(type){
-model.innerHTML='';
-let blue='#2878d0',red='#e63939',yellow='#ffc928',black='#303746',white='#ffffff';
 
-if(type==='robot'){
-brick(0,45,0,blue,95,65,75);
-brick(0,-25,0,yellow,85,70,75);
-brick(0,-105,0,red,70,65,70);
-brick(-55,45,0,red,35,75,40);
-brick(55,45,0,red,35,75,40);
-brick(-25,120,0,black,35,75,40);
-brick(25,120,0,black,35,75,40);
-}else if(type==='car'){
-brick(0,55,0,red,150,45,90);
-brick(0,5,0,red,90,55,75);
-brick(0,-5,0,'#a9e8ff',75,35,65);
-brick(-48,90,0,black,30,45,30);
-brick(48,90,0,black,30,45,30);
-}else if(type==='house'){
-brick(0,75,0,yellow,140,50,110);
-brick(0,25,0,yellow,140,50,110);
-brick(0,-30,0,red,150,45,120);
-brick(0,-70,0,red,110,45,100);
-brick(0,-110,0,red,65,35,65);
-brick(0,75,45,black,35,50,10);
-}else{
-for(let i=0;i<6;i++){
-brick(0,110-i*42,0,i%2?yellow:red,95,40,90);
-}
-}
-resetView();
-document.getElementById('status').textContent='Desain berhasil dibuat!';
-document.getElementById('info').textContent='Model: '+type.toUpperCase()+' | Mesin CSS 3D aktif.';
-}
-function generate(){
-let p=document.getElementById('prompt').value.toLowerCase();
-if(p.includes('robot'))build('robot');
-else if(p.includes('rumah'))build('house');
-else if(p.includes('menara'))build('tower');
-else build('car');
-}
-const stage=document.getElementById('stage');
-stage.addEventListener('pointerdown',e=>{
-drag=true;sx=e.clientX;sy=e.clientY;
-stage.setPointerCapture(e.pointerId);
+stage.addEventListener("pointermove", e => {
+
+  if (!drag) return;
+
+  ry += (e.clientX - sx) * .7;
+  rx -= (e.clientY - sy) * .7;
+
+  sx = e.clientX;
+  sy = e.clientY;
+
+  render();
+
 });
-stage.addEventListener('pointermove',e=>{
-if(!drag)return;
-ry+=(e.clientX-sx)*.7;
-rx-=(e.clientY-sy)*.7;
-sx=e.clientX;sy=e.clientY;render();
+
+
+stage.addEventListener("pointerup", () => {
+  drag = false;
 });
-stage.addEventListener('pointerup',()=>drag=false);
-stage.addEventListener('pointercancel',()=>drag=false);
-build('robot');
+
+stage.addEventListener("pointercancel", () => {
+  drag = false;
+});
+
+
+/* =========================
+   START APPLICATION
+========================= */
+
+build("robot");
+
 </script>
+
 </body>
 </html>
